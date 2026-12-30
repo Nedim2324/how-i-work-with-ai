@@ -28,9 +28,13 @@ Only the name of the dish was a link. Claude made this link cover the whole dish
 ## 5. The proof
 
 - The new test passed, and so did the other tests that ran.
-- The pull request showed the same taps before and after in a recording.
+- The pull request showed the same taps before and after in a recording. It is below.
 - Screenshots of the menu before and after were identical, so the look did not change.
 - Claude wrote down what it did not test: a real phone.
+
+<img src="images/before-after.gif" alt="The same taps on the menu, before the fix on the left and after the fix on the right" width="560">
+
+Left: before. Right: after.
 
 ## 6. I merged it
 

@@ -4,6 +4,8 @@ I'm Nedim. I build software with Claude Code, an AI that writes code. This repos
 
 My practice project is an ordering app for a food truck festival. The customer is made up, there is no real money, and the app is not finished. Its code is private, so I describe the work here.
 
+![Three screens of the food truck app on a phone: the menu, one dish and the order](images/app-screens.png)
+
 ## My workflow
 
 ```mermaid
