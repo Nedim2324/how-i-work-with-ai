@@ -16,7 +16,7 @@ flowchart LR
 1. **Ask.** I ask the customer what goes wrong today and fill in my [task list](templates/task-list.md). Claude asks me about everything that is unclear.
 2. **Plan.** Claude writes down the rules, the example cases and a plan. It builds nothing before I say yes.
 3. **Build.** Every feature or bug gets an issue, a branch and a pull request. Example cases become tests before the code is written.
-4. **Prove.** "Done" is not enough. Automatic checks must be green, and Claude shows me what it saw in a real browser.
+4. **Prove.** "Done" is not enough. The [automatic checks](checks.md) must be green: lint, types, tests, browser tests and security scans. Claude also shows me what it saw in a real browser.
 5. **Approve.** I read the summary, look at the proof and decide. Risky changes stay blocked until I approve them.
 
 ## What is in here

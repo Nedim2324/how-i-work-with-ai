@@ -4,7 +4,7 @@ This is the state of my food truck app on 30 December 2026. The app is not finis
 
 ## Runs on every pull request
 
-GitHub blocks the merge until all of these are green:
+Claude built these checks with GitHub Actions. I made them required in the GitHub settings, so GitHub blocks the merge until all of them are green:
 
 | Check | What it finds |
 | --- | --- |
@@ -16,6 +16,10 @@ GitHub blocks the merge until all of these are green:
 | Security scan | Security mistakes in our own code |
 | Secrets and packages | Keys or passwords in the code and its history, and packages with known serious security holes |
 | Risk check | Changes to risky files. It stays red until I approve |
+
+## Why there are no hooks
+
+Hooks are small programs that start by themselves while Claude works, for example to block a command. This project has none. Claude works in cloud threads, and hooks from the repository do not run there. So the required checks on GitHub do this job: Claude cannot merge anything while a check is red.
 
 ## Only I approve
 
