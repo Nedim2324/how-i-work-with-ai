@@ -21,7 +21,7 @@ Claude built these checks with GitHub Actions. I made them required in the GitHu
 
 Hooks are small programs that start by themselves while Claude works, for example to block a command. This project has none. Claude works in cloud threads, and hooks from the repository do not run there. So the required checks on GitHub do this job: Claude cannot merge anything while a check is red.
 
-## Only I approve
+## What I approve
 
 If a pull request changes anything outside a short list of harmless files, the risk check stays red. I look at the change and write `/approve` on GitHub. A new commit makes it red again.
 
@@ -29,11 +29,22 @@ We tested this with a pull request that was never meant to be merged: my comment
 
 The risk check protects against accidents. It does not stop somebody who wants to get around it on purpose.
 
-So far, I have merged every pull request myself. Later, Claude may merge small harmless changes alone. These always stay with me:
+## What Claude may merge alone
+
+I merged every pull request myself until 30 December 2026. That evening I switched on what I call autonomous mode, and I can switch it off at any time. Now Claude may merge a change alone if all of this is true:
+
+- all required checks are green
+- the risk check is green without my approval
+- a fresh AI agent found no open problem in the newest version (a typo needs no agent)
+
+This mode is new, so I cannot say yet how well it works.
+
+These changes always stay with me, even if the risk check misses one:
 
 - database, money and login
 - permissions, security and personal data
 - changes to the checks or the project rules
+- major updates of packages
 - every release
 
 ## Before the pull request

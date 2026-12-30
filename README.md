@@ -19,7 +19,7 @@ flowchart LR
 2. **Plan.** Claude writes down the rules, the example cases and a plan. It builds nothing before I say yes.
 3. **Build.** Every feature or bug gets an issue, a branch and a pull request. Example cases become tests before the code is written.
 4. **Prove.** "Done" is not enough. The [automatic checks](checks.md) must be green: lint, types, tests, browser tests and security scans. Claude also shows me what it saw in a real browser.
-5. **Approve.** I read the summary, look at the proof and decide. Risky changes stay blocked until I approve them.
+5. **Approve.** I read the summary, look at the proof and decide. Risky changes stay blocked until I approve them. Claude may merge small harmless changes alone, but only when every check is green.
 
 ## What is in here
 
@@ -49,7 +49,8 @@ Claude wrote both skills, and I approved them. The files here are general versio
 - I asked the customer, who was played by Claude, and decided the rules.
 - Some ideas are mine. For example: reserve the money first and charge it later, beep more than once when the food is ready, and show the 20-minute pickup rule in large text before paying.
 - I turned down designs until the result was right.
-- I tested on my phone, set up the required checks on GitHub, and merged every pull request.
+- I tested on my phone and set up the required checks on GitHub.
+- I merged every pull request myself until 30 December 2026. That evening I allowed Claude to merge harmless changes alone. I still approve and merge everything risky.
 
 **Claude**
 
