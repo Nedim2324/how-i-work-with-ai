@@ -26,7 +26,19 @@ flowchart LR
 | [Task list](templates/task-list.md) | What I find out before I start |
 | [Start prompt](templates/start-prompt.md) | The rules I give Claude |
 | [Checks](checks.md) | What runs automatically, what I approve, and what is still missing |
+| [Skills](#skills) | Instructions that Claude uses again and again |
 | [Example](example-bug.md) | A real bug, from finding it to the fix |
+
+## Skills
+
+A skill is a text file with instructions. Claude reads it when a certain kind of task comes up, so I do not have to explain the task again. My food truck app has two:
+
+| Skill | When | What Claude does |
+| --- | --- | --- |
+| [verify](skills/verify/SKILL.md) | Before a change counts as done | Uses the app like a real user, tries to break it, and shows screenshots as proof |
+| [teach](skills/teach/SKILL.md) | Before I merge something important, if I want it | Explains the change in simple words, so I know what I approve |
+
+Claude wrote both skills, and I approved them. The files here are general versions, without the details of my app.
 
 ## Who did what
 
@@ -49,5 +61,5 @@ I can read simple TypeScript, and I am still learning to write it myself.
 ## Ideas from others
 
 - **Boris Cherny**, who created Claude Code: [let the AI check its own work](https://www.infoq.com/news/2026/01/claude-code-creator-workflow), and agree on a plan first.
-- **Lauren Tan**: let tools and agents check as much as possible before a person has to. My skill "teach", which explains a change to me in simple words, is based on [Lauren Tan's skill](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md).
+- **Lauren Tan**: let tools and agents check as much as possible before a person has to. My skill "teach", which explains a change to me in simple words, is inspired by [Lauren Tan's skill](https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md).
 - **Anthropic**: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices). For example: let the AI interview you, then write down the plan.
