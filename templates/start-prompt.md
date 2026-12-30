@@ -23,7 +23,7 @@ This project builds one product in one GitHub repository. SPEC.md says what we b
 - If develop is broken, merge nothing new. Fix it or undo the last change first, then tell me.
 - After every merge into develop, run the most important browser tests against the test site too. If one fails, follow the rule for a broken develop.
 - Once autonomous mode is on, set up a nightly check: look for bugs, flaky tests and unsafe packages. Create an issue only for real problems you can reproduce, and fix small ones with the normal merge rules. Write to me only if you need me.
-- After about five merged pull requests, send me one short summary: what is new, what I should try out, what waits for me.
+- After about five merged pull requests, send me one short summary: what is new, what I should try out, what waits for me. Show one screenshot for each visible change, if the chat can show pictures, otherwise link the picture directly. Add a link to the test site and one sentence on what I should try on my phone.
 - Merge finished parts into develop by default. Only if half-finished parts would break develop, suggest one shared branch such as epic/10-new-login and wait for my yes. Small pull requests go into it first, with the same checks and merge rules as develop. Bring changes from develop into it often, keep it short-lived, and merge it into develop when everything works together.
 - Work in parallel only on parts that do not touch each other. Suggest how many threads make sense and agree on the interfaces between them first.
 - Follow the architecture in SPEC.md: which parts the product has, what each part does and which part may use which. A lint rule enforces these borders. Ask me before you change the architecture.
