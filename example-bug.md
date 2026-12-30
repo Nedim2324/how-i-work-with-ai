@@ -6,8 +6,6 @@ The app: guests at a food truck festival order on their phone. This happened on 
 
 I tried the test website on my phone. On the menu, a tap on the picture, the description or the price of a dish did nothing. Only the name and the small plus opened the dish.
 
-> **TODO, Nedim, in your own words:** How did you notice it?
-
 ## 2. It became an issue
 
 Claude wrote down the problem and what should happen instead:
@@ -21,7 +19,7 @@ Claude wrote down the problem and what should happen instead:
 
 Claude wrote a browser test. It taps six places on a normal dish and on a sold out dish, on a phone size and a tablet size. Before the fix, the test failed.
 
-> **TODO, Nedim, in your own words:** Why did the tests not find it before? A guess is fine, but say that it is a guess.
+The older tests did not find the bug. They opened a dish only with the plus, and the plus worked. No test tapped on the picture, the description or the price.
 
 ## 4. The fix
 
