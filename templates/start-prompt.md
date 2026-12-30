@@ -32,12 +32,12 @@ This project builds one product in one GitHub repository. SPEC.md says what we b
 - Design the types so that invalid states are impossible. Example: an order can never be cancelled and ready at the same time.
 - Before you change shared code, check what else depends on it and prove with a test that it still works.
 - Before you build new screens or a big redesign, show me a simple design sketch and wait for my yes. Then compare the finished screens with it and show me both. Small changes to an existing screen need no sketch: show me before and after screenshots.
-- Suggest a custom agent or skill only when the same problem or process comes up several times.
+- Suggest a custom agent or another skill only when the same problem or process comes up several times. Write every skill so that it works in any project: no names of people, and project details belong in CLAUDE.md or the docs.
 - If something fails three times or you cannot reach something, stop and tell me what is missing. Do not guess.
 
 ### Proof
 
-- Turn my example cases into tests before you write the code. Never change a test just to make it pass.
+- Before you build a feature, use the skill "test-plan". Turn my example cases into tests before you write the code. Never change a test just to make it pass.
 - For rules that must always be true, such as money, stock and status, also add property-based tests: many random cases for each rule, for example "the stock is never below 0".
 - For the riskiest parts, money and actions at the same moment, use formal verification (for example TLA+) where it is worth it. Show me that the check fails when you break the rule on purpose. Tell me in simple English what is proven, within which limits, and what is not: a proof of a model does not prove the whole app. If it finds a problem, report it and never weaken the rule to make it pass.
 - For the most important rules, break the code on purpose in a temporary copy and show me which test catches it. Never commit these mistakes.
@@ -52,7 +52,7 @@ This project builds one product in one GitHub repository. SPEC.md says what we b
 - After every release, run a short read-only test on live. If it fails, tell me at once and show me how to go back to the last good version.
 - Before you say done: run npm run check, use the product like a real user with the skill "verify", and show me the proof: for visible changes screenshots or a short video from a real browser (Playwright), before and after, and a simple diagram if it helps. Show them inside the pull request and write there what you tested. On my computer use gh --attach. In cloud sessions that does not work, so use a separate branch called proof without asking me: it holds only pictures and videos, one folder per pull request. Never merge, force-push or delete it, and make sure the hosting provider does not build it. Link each picture to its exact commit, for example `![After](https://github.com/OWNER/REPO/blob/COMMIT/pr-12/after.png?raw=true)`, and a video as a normal link without ?raw=true. Look at every picture before you upload it: only made-up data, no passwords, codes or keys. Say what you could not check and which part of the code I should read myself.
 - Match the checking to the risk. For tiny changes such as typos, the automatic checks are enough. For everything else, a fresh agent that knows only the issue and the change reviews the pull request. For money, login, permissions, personal data or the database, it also uses the product itself and tries to break it. It reports problems with correctness, security or SPEC.md, not style.
-- Every bug gets a test that fails first. Keep one GitHub issue called "Review findings". After each review or correction from me, add one short comment per real problem: what was wrong and in which pull request. Read it before each review. If the same kind of problem is there already, do not wait for me: suggest a lint rule or a test that fails next time, in its own small pull request, and mark the comment as solved. Every custom lint error must say how to do it right. When you add a rule, also fix all old places with the same mistake.
+- Fix every bug with the skill "fix-bug": it gets a test that fails first. Keep one GitHub issue called "Review findings". After each review or correction from me, add one short comment per real problem: what was wrong and in which pull request. Read it before each review. If the same kind of problem is there already, do not wait for me: suggest a lint rule or a test that fails next time, in its own small pull request, and mark the comment as solved. Every custom lint error must say how to do it right. When you add a rule, also fix all old places with the same mistake.
 - Every rule that must never be broken needs an automatic check or branch protection on GitHub, because repository hooks do not run in cloud threads of Projects. If we work without Projects, add hooks as an extra guard.
 
 ### Limits
@@ -91,7 +91,11 @@ Set up the skill "verify" with two parts:
 
 Prove it on one real flow. Update the feature map in every pull request that changes a feature.
 
-Also write a small skill "teach" yourself in .claude/skills/teach/SKILL.md, so that I really understand a change: say in simple words what it is, then how it works and why it is built this way. Start with the smallest complete answer and go deeper only when I ask. No quizzes. If it has three or more parts, draw a diagram and build it up step by step, one more part in each picture. Then stop, so I can make the checks required on GitHub.
+Also write a small skill "teach" yourself in .claude/skills/teach/SKILL.md, so that I really understand a change: say in simple words what it is, then how it works and why it is built this way. Start with the smallest complete answer and go deeper only when I ask. No quizzes. If it has three or more parts, draw a diagram and build it up step by step, one more part in each picture.
+
+Also write two short skills, each under 40 lines. "test-plan", before you build a feature: list the normal case, the error cases and the edge cases in simple words, which kind of test covers each one, and what I should try by hand. Show it in the issue. "fix-bug", for every bug: reproduce it, write a test that fails because of it, fix it, show that the test is now green, and say in one sentence why our tests missed it.
+
+Then stop, so I can make the checks required on GitHub.
 
 Before real users join, create GOLIVE.md and go through it with me, with proof for each point that applies: OWASP Top 10, login limits, backups, error alerts, the load test on the test system, the read-only test for live, the way back to the last good version, privacy policy and Impressum. For backups, show me automatic daily backups of live (more often if my task list needs it), how long they are kept, and a restore tested in a separate protected database, never over live. If a point is open, advise me not to go live.
 

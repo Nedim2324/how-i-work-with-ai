@@ -40,7 +40,14 @@ A skill is a text file with instructions. Claude reads it when a certain kind of
 | [verify](skills/verify/SKILL.md) | Before a change counts as done | Uses the app like a real user, tries to break it, and shows screenshots as proof |
 | [teach](skills/teach/SKILL.md) | Before I merge something important, if I want it | Explains the change in simple words, so I know what I approve |
 
-Claude wrote both skills, and I approved them. The files here are general versions, without the details of my app.
+Two more are new. They are not in my app yet, so I cannot say how well they work:
+
+| Skill | When | What Claude does |
+| --- | --- | --- |
+| [test-plan](skills/test-plan/SKILL.md) | Before a feature is built | Lists what to test, which kind of test fits, and what I should try by hand |
+| [fix-bug](skills/fix-bug/SKILL.md) | For every bug | Reproduces the bug, writes a test that fails, and only then fixes it |
+
+Claude wrote all four skills. They are general versions, without the details of my app, so anybody can use them.
 
 ## Who did what
 
