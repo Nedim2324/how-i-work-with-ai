@@ -54,7 +54,7 @@ Claude wrote both skills, and I approved them. The files here are general versio
 - It wrote all of the app's code, the automatic tests, the database, the checks and the skills (saved instructions for tasks that come back).
 - It wrote the issues, the pull requests and the project documents.
 - It made many suggestions that I accepted.
-- It wrote the first draft of this repository. I check and change every sentence before I publish it.
+- It wrote the texts in this repository, and I approved them.
 
 I can read simple TypeScript, and I am still learning to write it myself.
 
